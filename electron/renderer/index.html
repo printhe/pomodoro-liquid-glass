@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>番茄钟</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/glass.css" />
+  </head>
+  <body>
+    <!-- 整个窗口就是一张圆角玻璃台面 -->
+    <div id="stage">
+      <div id="aurora" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="blob b4"></span>
+      </div>
+
+      <!-- 标题栏 -->
+      <header id="titlebar">
+        <div class="traffic" role="group" aria-label="窗口控制">
+          <button class="tl tl-close" data-win="close" aria-label="关闭"><span></span></button>
+          <button class="tl tl-min" data-win="minimize" aria-label="最小化"><span></span></button>
+          <button class="tl tl-zoom" data-win="maximize" aria-label="最大化"><span></span></button>
+        </div>
+        <div class="title">番茄钟</div>
+        <div class="tools">
+          <button id="themeBtn" class="tool glass-icon" aria-label="切换主题">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-moon" d="M13.4 12.6A5.6 5.6 0 0 1 7.4 4a6.4 6.4 0 1 0 6 8.6Z"/><g class="ic-sun"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.6M10 15.8v1.6M2.6 10h1.6M15.8 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1"/></g></svg>
+          </button>
+          <button id="settingsBtn" class="tool glass-icon" aria-label="设置">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.8a7.2 7.2 0 0 1 1.7.2l.4 2a5 5 0 0 1 1.5.9l1.9-.7a7.2 7.2 0 0 1 1.7 2.8l-1.4 1.4a5 5 0 0 1 0 1.8l1.4 1.4a7.2 7.2 0 0 1-1.7 2.8l-1.9-.7a5 5 0 0 1-1.5.9l-.4 2a7.2 7.2 0 0 1-3.4 0l-.4-2a5 5 0 0 1-1.5-.9l-1.9.7a7.2 7.2 0 0 1-1.7-2.8l1.4-1.4a5 5 0 0 1 0-1.8L3.5 8a7.2 7.2 0 0 1 1.7-2.8l1.9.7a5 5 0 0 1 1.5-.9l.4-2A7.2 7.2 0 0 1 10 2.8Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="content">
+        <!-- 阶段分段：整条是玻璃槽，选中项是浮起的玻璃胶囊 -->
+        <div id="segmented" class="glass-track" role="tablist" aria-label="阶段">
+          <span id="segThumb" class="seg-thumb"></span>
+          <button class="seg" role="tab" data-phase="focus">专注</button>
+          <button class="seg" role="tab" data-phase="short">短休息</button>
+          <button class="seg" role="tab" data-phase="long">长休息</button>
+        </div>
+
+        <!-- 计时环 -->
+        <section id="dial">
+          <div id="dialGlass" class="dial-glass" aria-hidden="true"></div>
+          <svg id="ring" viewBox="0 0 220 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop id="ringStopA" offset="0%" />
+                <stop id="ringStopB" offset="100%" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="110" cy="110" r="98" />
+            <circle id="ringProgress" class="ring-progress" cx="110" cy="110" r="98" />
+          </svg>
+          <div class="dial-face">
+            <div id="timeText" class="time" aria-live="off">25:00</div>
+            <div id="phaseText" class="phase">准备开始</div>
+          </div>
+        </section>
+
+        <!-- 轮次 -->
+        <div class="rounds">
+          <div id="roundDots" class="dots" aria-hidden="true"></div>
+          <div id="roundText" class="round-label">第 1 / 4 轮</div>
+        </div>
+
+        <!-- 操作 -->
+        <div class="actions">
+          <button id="resetBtn" class="glass-icon action-icon" aria-label="重置">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5.2a5.8 5.8 0 1 1-5.5 3.8"/><path d="M5.2 5.6v3.6h3.6"/></svg>
+          </button>
+          <button id="startBtn" class="primary-pill">
+            <span class="pill-fill"></span>
+            <span class="pill-gloss"></span>
+            <span class="pill-label">开始</span>
+          </button>
+          <button id="skipBtn" class="glass-icon action-icon" aria-label="跳过">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 5.6 13 11l-7 5.4Z"/><path d="M15.4 5.6v10.8"/></svg>
+          </button>
+        </div>
+
+        <!-- 语录卡片 -->
+        <section id="quoteCard" class="quote-card">
+          <div class="quote-head">
+            <span id="quoteBadge" class="badge">
+              <span class="dot"></span><span id="badgeText">本地语录</span>
+            </span>
+            <button id="quoteRefresh" class="mini-refresh glass-icon" aria-label="换一条">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4.1a4.9 4.9 0 1 1-4.6 3.2"/><path d="M4.4 4.5v3h3"/></svg>
+            </button>
+          </div>
+          <p id="quoteText" class="quote-text">正在准备一句好话…</p>
+          <p id="quoteAuthor" class="quote-author"></p>
+          <div id="quoteDivider" class="quote-divider" hidden></div>
+          <p id="quoteOnline" class="quote-online" hidden></p>
+        </section>
+      </main>
+
+      <!-- 设置面板 -->
+      <div id="sheetScrim" class="sheet-scrim" hidden></div>
+      <section id="sheet" class="sheet glass-android" hidden aria-label="设置">
+        <header class="sheet-head">
+          <h2>设置</h2>
+          <button id="sheetClose" class="glass-icon sheet-close" aria-label="关闭设置">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8"/></svg>
+          </button>
+        </header>
+
+        <div class="sheet-group">
+          <div class="row">
+            <span class="row-label">专注时长</span>
+            <span class="stepper" data-key="focusMinutes" data-min="1" data-max="120">
+              <button class="step" data-dir="-1" aria-label="减少">−</button>
+              <span class="step-value">25 分钟</span>
+              <button class="step" data-dir="1" aria-label="增加">+</button>
+            </span>
+          </div>
+          <div class="row">
+            <span class="row-label">短休息</span>
+            <span class="stepper" data-key="shortBreakMinutes" data-min="1" data-max="60">
+              <button class="step" data-dir="-1" aria-label="减少">−</button>
+              <span class="step-value">5 分钟</span>
+              <button class="step" data-dir="1" aria-label="增加">+</button>
+            </span>
+          </div>
+          <div class="row">
+            <span class="row-label">长休息</span>
+            <span class="stepper" data-key="longBreakMinutes" data-min="1" data-max="90">
+              <button class="step" data-dir="-1" aria-label="减少">−</button>
+              <span class="step-value">15 分钟</span>
+              <button class="step" data-dir="1" aria-label="增加">+</button>
+            </span>
+          </div>
+          <div class="row">
+            <span class="row-label">长休息间隔</span>
+            <span class="stepper" data-key="roundsBeforeLongBreak" data-min="2" data-max="8">
+              <button class="step" data-dir="-1" aria-label="减少">−</button>
+              <span class="step-value">4 轮</span>
+              <button class="step" data-dir="1" aria-label="增加">+</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="sheet-group">
+          <div class="row">
+            <span class="row-label">自动开始下一阶段</span>
+            <button class="switch" data-key="autoStartNext" role="switch" aria-checked="false"><span></span></button>
+          </div>
+          <div class="row">
+            <span class="row-label">结束提示音</span>
+            <button class="switch" data-key="soundOnComplete" role="switch" aria-checked="true"><span></span></button>
+          </div>
+        </div>
+
+        <div class="sheet-group">
+          <div class="row row-stack">
+            <span class="row-label">外观</span>
+            <div class="theme-seg" role="radiogroup" aria-label="外观">
+              <button data-theme="system">跟随系统</button>
+              <button data-theme="light">浅色</button>
+              <button data-theme="dark">深色</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="sheet-foot">语录每 5 分钟自动更新 · 在线源 ZenQuotes，离线回退本地池</p>
+      </section>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

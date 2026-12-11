@@ -1,0 +1,52 @@
+{
+  "name": "pomodoro-liquid-glass",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Pomodoro timer with Apple Liquid Glass UI (Electron)",
+  "author": "Pomodoro",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "shot": "electron . --screenshot",
+    "icon": "electron ../scripts/make-icon.js",
+    "portable": "electron-builder --win portable",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.pomodoro.liquidglass",
+    "productName": "Pomodoro",
+    "copyright": "Pomodoro",
+    "directories": {
+      "output": "dist-builder",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "!renderer/**/*.map"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Pomodoro-Portable-${version}.exe",
+      "requestExecutionLevel": "user",
+      "unpackDirName": "PomodoroPortable"
+    }
+  }
+}

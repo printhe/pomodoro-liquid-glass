@@ -1,0 +1,31 @@
+# ---------- 构建产物 ----------
+build/
+out/
+dist/
+electron/dist-builder/
+electron/dist/
+*.exe
+*.pdb
+*.ilk
+
+# ---------- 本地工具链 / 依赖 ----------
+.toolchain/
+node_modules/
+electron/node_modules/
+
+
+# ---------- 内部工作区（过程记录 / 截图 / 提示词）----------
+.workbuddy/
+
+# ---------- 运行时数据 ----------
+data/
+*.log
+
+# ---------- 系统 / 编辑器 ----------
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
